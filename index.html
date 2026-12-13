@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cayline Privacy Policy</title>
+<meta name="description" content="Cayline has no account, no ads and no analytics. This page lists every connection the app makes and what it sends.">
+<style>
+  :root { --bg: #f6f7fa; --ink: #1a1c20; --mut: #5c6372; --card: #ffffff; --line: #dde1ea; --acc: #3b5bdb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #10131a; --ink: #eef0f6; --mut: #9ca3b3; --card: #191d26; --line: #2a3040; --acc: #9aa3ff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 16px 48px; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 28px 0 6px; }
+  .meta { color: var(--mut); margin: 0 0 20px; }
+  .lead { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--acc); border-radius: 8px; padding: 14px 16px; }
+  ul { padding-left: 22px; }
+  a { color: var(--acc); }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; background: rgba(127,127,127,.08); }
+  tr:last-child td { border-bottom: 0; }
+  .off { color: var(--mut); font-size: 13px; }
+  footer { color: var(--mut); font-size: 14px; margin-top: 36px; border-top: 1px solid var(--line); padding-top: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Cayline Privacy Policy</h1>
+  <p class="meta">Effective date: <span id="effective">December 12, 2026</span> · Applies to Cayline for Windows (Microsoft Store)</p>
+
+  <p class="lead"><strong>Cayline has no account, no ads, no analytics and no third-party SDKs.</strong> It does not
+  collect personal information and the developer receives nothing from the app. Your notifications, clipboard,
+  files and music stay on your PC. The only data that leaves your PC is listed in the table below. Cayline sends no
+  telemetry or crash reports of its own, does not check for updates itself (Microsoft Store does that) and, because every
+  feature is included in this version, does not contact Microsoft Store from inside the app.</p>
+
+  <h2>Every connection, feature by feature</h2>
+  <table>
+    <tr><th>Feature</th><th>What is sent</th><th>To whom</th></tr>
+    <tr><td>Synced lyrics <span class="off">(on by default; turn off in Options › Music &amp; lyrics)</span></td>
+      <td>The title, artist, album and length (in seconds) of the song that is playing, in the address of an HTTPS
+      request (<code>/api/get</code>); if no exact match is found, a second request with only the title and artist
+      (<code>/api/search</code>). The request also carries a standard User-Agent header naming the app
+      («Cayline … (Windows island app)»). Nothing else: no account, no device ID, no cookies. Lyrics (and «not found»
+      answers) are kept on your PC so the same song is not looked up again; a song that was not found is retried after
+      3 days.</td>
+      <td><a href="https://lrclib.net">LRCLIB</a> (lrclib.net), a free public lyrics service, over HTTPS. LRCLIB, like any
+      web server, sees your IP address.</td></tr>
+    <tr><td>Send to phone <span class="off">(only when you choose it)</span></td>
+      <td>The files you chose to send (their names, sizes and contents), to the phone that scans the code.</td>
+      <td>Your own phone, directly over your local Wi-Fi network. Cayline runs a small web server on one private
+      network address of your PC only while the one-time code is on screen, only on networks Windows marks as private
+      (home or work). The code works once and expires after 10 minutes. Nothing goes through the internet or through the
+      developer.</td></tr>
+    <tr><td>Coding agent status <span class="off">(off by default)</span></td>
+      <td>Claude Code or Codex, through the hook you add to their settings, pass their hook event to Cayline. Cayline
+      uses only the status, the session and the name of the project folder to show on the island, and does not save the
+      event.</td>
+      <td>Cayline itself, on this PC only (127.0.0.1), protected by a random token. Nothing leaves your PC.</td></tr>
+    <tr><td>Everything else (island, music controls, notifications, timers, battery, volume, file shelf, clipboard history)</td>
+      <td>Nothing.</td><td>—</td></tr>
+  </table>
+
+  <h2>What stays on your PC</h2>
+  <ul>
+    <li><strong>Notifications</strong> are read through Windows, only after you allow it, and only shown on the island.
+      Cayline keeps them in memory while they are shown and does not store or send them. Hiding one on the island does
+      not remove it from Windows.</li>
+    <li><strong>Music:</strong> the song, artist and cover come from Windows' media controls and are only shown (the
+      lyrics look-up above is the only use that leaves your PC).</li>
+    <li><strong>Clipboard history</strong> (off until you turn it on) is saved in Cayline's data folder, encrypted with
+      Windows (DPAPI) so only your Windows account on this PC can read it. Items that password managers and other apps
+      mark as private are never recorded. You can clear it at any time.</li>
+    <li><strong>File shelf:</strong> only the location of each file you drop is remembered, in Cayline's data folder;
+      files are not copied, moved or uploaded.</li>
+    <li><strong>Settings</strong> (prefs.json), the lyrics cache and the current island state are in Cayline's own
+      Windows package folder. Uninstalling Cayline removes them.</li>
+  </ul>
+
+  <h2>Purchases</h2>
+  <ul>
+    <li>This version has no in-app purchase: every feature is included. If a paid option is added later, it will be
+      sold through Microsoft Store under the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy
+      Statement</a>, and this page will be updated before that version is released.</li>
+  </ul>
+
+  <h2>Microsoft</h2>
+  <ul>
+    <li>Installing and updating Cayline is handled by Microsoft Store under the
+      <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>. If Windows error
+      reporting is on in your Windows settings, Microsoft may share anonymous crash reports with the developer through
+      Partner Center.</li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>Cayline is not directed at children and does not knowingly collect information from anyone, including children.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the new version and its date are published at this address before the app update that
+  needs it.</p>
+
+  <h2>Contact</h2>
+  <p><span id="contact">Sn Solution · <a href="mailto:trinhduc170597@gmail.com">trinhduc170597@gmail.com</a></span></p>
+
+  <footer>Cayline · this page is static and sets no cookies. Claude Code is a trademark of Anthropic; Codex is a trademark
+  of OpenAI. Cayline is an independent app.</footer>
+</main>
+</body>
+</html>
